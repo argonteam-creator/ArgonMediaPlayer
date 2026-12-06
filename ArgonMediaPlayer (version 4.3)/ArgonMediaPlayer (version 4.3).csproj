@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+	<AssemblyName>ArgonMediaPlayer</AssemblyName>
+	<RootNamespace>ArgonMediaPlayer</RootNamespace>
+	<Title>ArgonMediaPlayer — версия 4.3</Title>
+	<Product>ArgonMediaPlayer (version 4.3)</Product>
+	<Description>ArgonMediaPlayer — настольный аудиоплеер на C# и Avalonia UI с поддержкой плейлистов, управлением воспроизведением, регулировкой громкости и шестиполосным графическим эквалайзером.</Description>
+	<Company>ArgonTeam</Company>
+	<Authors>ArgonTeam</Authors>
+	<Copyright>© 2026 ArgonControl Team. Все права защищены!</Copyright>
+	<Version>4.3.0</Version>
+	<AssemblyVersion>4.3.0.0</AssemblyVersion>
+	<FileVersion>4.3.0.0</FileVersion>
+	<TargetFramework>net10.0</TargetFramework>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\argonmediaplayer.ico</ApplicationIcon>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+
+  <PropertyGroup>
+	<!-- Целевая платформа -->
+	<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+	<!-- Встраивание .NET Runtime -->
+	<SelfContained>true</SelfContained>
+	<!-- Объединение зависимостей в один EXE -->
+	<PublishSingleFile>true</PublishSingleFile>
+	<!-- Встраивание нативных библиотек -->
+	<IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+	<!-- Создание полноценного EXE -->
+	<UseAppHost>true</UseAppHost>
+	<!-- Не удалять код, используемый через Reflection -->
+	<PublishTrimmed>false</PublishTrimmed>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Diagnostics" Version="11.3.23">
+      <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
+      <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="NAudio" Version="3.3.0" />
+    <PackageReference Include="TagLibSharp" Version="2.3.0" />
+  </ItemGroup>
+</Project>

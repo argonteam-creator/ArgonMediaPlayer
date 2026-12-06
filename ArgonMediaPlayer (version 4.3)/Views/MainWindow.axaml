@@ -1,0 +1,187 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:ArgonMediaPlayer.ViewModels"
+        xmlns:models="using:ArgonMediaPlayer.Models"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        x:Class="ArgonMediaPlayer.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="ArgonMediaPlayer — версия 4.3"
+        Icon="/Assets/argonmediaplayer.ico"
+        Width="1060"
+        Height="740"
+        MinWidth="900"
+        MinHeight="660"
+        Background="#FFF5F5"
+        FontFamily="fonts:FiveKa#5ka Sans Design"
+        FontWeight="Normal"
+        DragDrop.Drop="OnDrop"
+        DragDrop.DragOver="OnDragOver">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel />
+    </Design.DataContext>
+
+    <Grid RowDefinitions="Auto,*" Margin="26">
+        <!-- Brand header -->
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto" Margin="0,0,0,20">
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="13,0,0,0" Spacing="2">
+                <TextBlock Text="ArgonMediaPlayer" FontSize="19" FontWeight="Bold" />
+                <TextBlock Text="Версия 4.3" FontSize="13" Margin="10,0,0,0" Foreground="#92747A" />
+            </StackPanel>
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="9" VerticalAlignment="Center">
+                <Button Classes="soft" Content="Открыть файл" Click="OnOpenFileClick" />
+                <Button Classes="soft" Click="OnEqualizerButtonClick">
+                    <StackPanel Orientation="Horizontal" Spacing="7" VerticalAlignment="Center">
+                        <TextBlock Text="Эквалайзер" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+                <Button Classes="accent" Content="Открыть папку" Click="OnOpenFolderClick" />
+            </StackPanel>
+        </Grid>
+
+        <!-- Main content -->
+        <Grid Grid.Row="1" ColumnDefinitions="1.08*,0.92*">
+            <!-- Now playing card -->
+            <Border Grid.Column="0" Background="#FFFFFF" BorderBrush="#F0DDE0"
+                    BorderThickness="1" CornerRadius="22" Padding="24" Margin="0,0,10,0">
+                <Grid RowDefinitions="Auto,*,Auto,Auto,Auto,Auto">
+                    <StackPanel Grid.Row="0" Spacing="3" Margin="0,0,0,15">
+                        <TextBlock Text="СЕЙЧАС ИГРАЕТ" FontSize="12" FontWeight="Bold" Foreground="#92747A"
+                                   LetterSpacing="1" />
+                        <TextBlock Text="{Binding PlaybackStateText}" FontSize="14" FontWeight="Bold" Foreground="#D91F36" />
+                    </StackPanel>
+
+                    <Border Grid.Row="1" Width="270" Height="250" CornerRadius="18"
+                            HorizontalAlignment="Center" VerticalAlignment="Center" ClipToBounds="True">
+                        <Image Source="{Binding AlbumCover}" Stretch="UniformToFill" />
+                    </Border>
+
+                    <StackPanel Grid.Row="2" HorizontalAlignment="Center" Margin="0,18,0,14" Spacing="5">
+                        <TextBlock Text="{Binding SongName}" FontSize="22" FontWeight="Bold" Foreground="#32171C"
+                                   HorizontalAlignment="Center" TextAlignment="Center"
+                                   TextTrimming="CharacterEllipsis" MaxWidth="430" />
+                        <TextBlock Text="{Binding Artist}" FontSize="15" Foreground="#92747A"
+                                   HorizontalAlignment="Center" TextAlignment="Center"
+                                   TextTrimming="CharacterEllipsis" MaxWidth="430" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="3" Spacing="4">
+                        <Slider Minimum="0" Maximum="100" Value="{Binding SliderValue, Mode=TwoWay}"
+                                Thumb.DragStarted="Slider_OnThumbDragStarted"
+                                Thumb.DragCompleted="Slider_OnThumbDragCompleted" />
+                        <Grid ColumnDefinitions="*,*">
+                            <TextBlock Grid.Column="0" Text="{Binding CurrentTime}" FontSize="14" Foreground="#92747A" />
+                            <TextBlock Grid.Column="1" Text="{Binding TotalTime}" FontSize="14" Foreground="#92747A"
+                                       HorizontalAlignment="Right" />
+                        </Grid>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Center"
+                                VerticalAlignment="Center" Spacing="11" Margin="0,17,0,14">
+                        <Button Classes="transport" Command="{Binding PreviousTrackCommand}" ToolTip.Tip="Предыдущий трек">
+                            <Image Source="/Assets/icon-previous.png" Width="27" Height="27" Stretch="Uniform" />
+                        </Button>
+                        <Button Classes="transport primary" Command="{Binding PlayCommand}" ToolTip.Tip="Воспроизвести">
+                            <Image Source="/Assets/icon-play.png" Width="34" Height="34" Stretch="Uniform" />
+                        </Button>
+                        <Button Classes="transport" Command="{Binding PauseCommand}" ToolTip.Tip="Пауза">
+                            <Image Source="/Assets/icon-pause.png" Width="27" Height="27" Stretch="Uniform" />
+                        </Button>
+                        <Button Classes="transport" Command="{Binding StopCommand}" ToolTip.Tip="Остановить">
+                            <Image Source="/Assets/icon-stop.png" Width="25" Height="25" Stretch="Uniform" />
+                        </Button>
+                        <Button Classes="transport" Command="{Binding NextTrackCommand}" ToolTip.Tip="Следующий трек">
+                            <Image Source="/Assets/icon-next.png" Width="27" Height="27" Stretch="Uniform" />
+                        </Button>
+                    </StackPanel>
+
+                    <Grid Grid.Row="5" ColumnDefinitions="Auto,Auto,*,Auto" VerticalAlignment="Center">
+                        <ToggleButton Grid.Column="0" IsChecked="{Binding IsRepeatEnabled, Mode=TwoWay}"
+                                      Padding="9,7" Margin="0,0,7,0" ToolTip.Tip="Повторять текущий трек">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <TextBlock Text="Повтор" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </ToggleButton>
+                        <ToggleButton Grid.Column="1" IsChecked="{Binding IsShuffleEnabled, Mode=TwoWay}"
+                                      Padding="9,7" Margin="0,0,12,0" ToolTip.Tip="Случайный порядок воспроизведения">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <TextBlock Text="Перемешать" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </ToggleButton>
+                        <TextBlock Grid.Column="2" Text="Громкость" FontSize="14" Foreground="#92747A"
+                                   VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,10,0" />
+                        <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                            <Slider Width="120" Minimum="0" Maximum="100" Value="{Binding Volume, Mode=TwoWay}" />
+                            <TextBlock Text="{Binding VolumeText}" Width="37"
+                                       FontSize="14" Foreground="#92747A" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- Playlist card -->
+            <Border Grid.Column="1" Background="#FFFFFF" BorderBrush="#F0DDE0"
+                    BorderThickness="1" CornerRadius="22" Padding="22" Margin="10,0,0,0">
+                <Grid RowDefinitions="Auto,Auto,*,Auto">
+                    <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,5">
+                        <StackPanel Spacing="3">
+                            <TextBlock Text="Очередь воспроизведения" FontSize="23" FontWeight="Bold" />
+                            <TextBlock Text="Ваши аудиофайлы" FontSize="15" Margin="10,0,0,0" Foreground="#92747A" />
+                        </StackPanel>
+                        <Border Grid.Column="1" Background="#FCEBED" CornerRadius="10" Padding="10,6"
+                                VerticalAlignment="Center">
+                            <TextBlock Text="{Binding PlaylistCountText}" FontSize="12" FontWeight="Bold" Foreground="#A51D30" />
+                        </Border>
+                    </Grid>
+
+                    <TextBlock Grid.Row="1" Text="Перетащите сюда файл или папку"
+                               FontSize="15" Foreground="#A98D92" Margin="0,7,0,12" />
+
+                    <ListBox Grid.Row="2" ItemsSource="{Binding Playlist}"
+                             SelectedItem="{Binding SelectedTrack, Mode=TwoWay}"
+                             Background="Transparent" BorderThickness="0" Padding="0"
+                             ScrollViewer.VerticalScrollBarVisibility="Auto">
+                        <ListBox.Styles>
+                            <Style Selector="ListBoxItem">
+                                <Setter Property="Padding" Value="0" />
+                                <Setter Property="Margin" Value="0" />
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                <Setter Property="FocusAdorner" Value="{x:Null}" />
+                            </Style>
+                            <Style Selector="ListBoxItem:selected /template/ ContentPresenter">
+                                <Setter Property="Background" Value="Transparent" />
+                            </Style>
+                            <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter">
+                                <Setter Property="Background" Value="Transparent" />
+                            </Style>
+                        </ListBox.Styles>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="models:Track">
+                                <Border Classes="playlist-item" Classes.current="{Binding IsCurrent}"
+                                        Padding="11,10" Margin="0,2">
+                                    <Grid ColumnDefinitions="*,Auto" VerticalAlignment="Center">
+                                        <StackPanel Grid.Column="" VerticalAlignment="Center" Spacing="2" Margin="10,0,8,0">
+                                            <TextBlock Text="{Binding Title}" FontSize="15" FontWeight="Bold" Foreground="#382026"
+                                                       TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Text="{Binding Artist}" FontSize="12" FontWeight="Bold" Margin="10,0,0,0" Foreground="#92747A"
+                                                       TextTrimming="CharacterEllipsis" />
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="1" Text="{Binding DurationFormatted}" FontSize="14"
+                                                   Foreground="#A98D92" VerticalAlignment="Center" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                    <Border Grid.Row="3" Background="#FFF5F5" CornerRadius="12" Padding="12,10" Margin="0,12,0,0">
+                        <TextBlock Text="{Binding StatusMessage}" FontSize="14" Foreground="#76565D"
+                                   TextWrapping="Wrap" />
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
